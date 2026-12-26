@@ -78,10 +78,33 @@ arguments.subcommand.flags['--name'] # 'origin'
 
 Set `ArgumentsParser.DEBUG = True` before calling `parse()` to print each step.
 
-## Tests
+## Development
+
+The scripts in `scripts/` do the usual tasks. Run them from any folder:
+
+| Script | What it does |
+| --- | --- |
+| `scripts/test.sh` | Runs the unit tests. |
+| `scripts/build.sh` | Builds the source archive and the wheel into `dist/`. |
+| `scripts/install-local.sh` | Installs the package into `.venv/`, the way a user would install it. |
+
+To use the installed copy:
 
 ```sh
-python -m unittest discover -s tests
+scripts/install-local.sh
+source .venv/bin/activate
+python -c "from arguments_parser import ArgumentsParser; print(ArgumentsParser.parse())"
+```
+
+The layout of the repository:
+
+```text
+arguments_parser/
+    __init__.py   public name and version
+    parser.py     the parser
+    __main__.py   python -m arguments_parser
+tests/            unit tests, one file per area
+scripts/          test, build and install scripts
 ```
 
 ## License
