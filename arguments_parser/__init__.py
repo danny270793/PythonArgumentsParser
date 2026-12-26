@@ -5,7 +5,7 @@ import sys
 import json
 
 class ArgumentsParser:
-    DEBUG = True
+    DEBUG = False
 
     @staticmethod
     def debug(*a, **b):
