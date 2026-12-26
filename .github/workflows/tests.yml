@@ -15,12 +15,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest]
-        python: ['3.9', '3.10', '3.11', '3.12', '3.13', '3.14']
         include:
-          # Python 3.8 is not published for the newest Ubuntu runners.
-          - os: ubuntu-22.04
-            python: '3.8'
+          # The newest Ubuntu runner no longer offers Python 3.8 or 3.9, so those use 22.04.
+          - { os: ubuntu-22.04, python: '3.8' }
+          - { os: ubuntu-22.04, python: '3.9' }
+          - { os: ubuntu-latest, python: '3.10' }
+          - { os: ubuntu-latest, python: '3.11' }
+          - { os: ubuntu-latest, python: '3.12' }
+          - { os: ubuntu-latest, python: '3.13' }
+          - { os: ubuntu-latest, python: '3.14' }
     steps:
       # actions/checkout does not work with SHA-256 repositories like this one, so fetch with git.
       # The repository is public, so no token is needed.
