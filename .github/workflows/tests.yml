@@ -22,7 +22,14 @@ jobs:
           - os: ubuntu-22.04
             python: '3.8'
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout does not work with SHA-256 repositories like this one, so fetch with git.
+      # The repository is public, so no token is needed.
+      - name: Check out the code
+        run: |
+          git init --quiet --object-format=sha256 .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git fetch --quiet --depth=1 origin "$GITHUB_REF"
+          git checkout --quiet FETCH_HEAD
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
