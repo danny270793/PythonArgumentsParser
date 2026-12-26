@@ -30,7 +30,7 @@ class ArgumentsParser:
                     ArgumentsParser.debug('\t', f'{key}.startswith(\'--\')')
                     if '=' in key:
                         ArgumentsParser.debug('\t', f'\'=\' in {key}')
-                        key_value = key.split('=')
+                        key_value = key.split('=', 1)
                         flags[key_value[0]] = key_value[1]
                     else:
                         ArgumentsParser.debug('\t', f'\'=\' not in {key}')
@@ -49,7 +49,7 @@ class ArgumentsParser:
                     flags[last_key] = None
                     if '=' in key:
                         ArgumentsParser.debug('\t', f'\'=\' in {key}')
-                        key_value = key.split('=')
+                        key_value = key.split('=', 1)
                         flags[key_value[0]] = key_value[1]
                         last_key = None
                     else:
