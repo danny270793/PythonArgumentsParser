@@ -73,11 +73,16 @@ arguments.subcommand.flags['--name'] # 'origin'
 - A word right after a flag is read as that flag's value. In `remote --verbose add`, `add` is the value of `--verbose`, not a subcommand. Put flags that take no value at the end.
 - `parse()` returns `None` when there is no command, for example with no arguments or with only `--help`.
 - Only long flags (`--name`) are recognised. `-n` is read as a word.
-- A value written with `=` stops at the next `=`: `--query=a=b` gives `a`.
 
 ## Debugging
 
 Set `ArgumentsParser.DEBUG = True` before calling `parse()` to print each step.
+
+## Tests
+
+```sh
+python -m unittest discover -s tests
+```
 
 ## License
 
