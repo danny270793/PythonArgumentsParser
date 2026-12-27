@@ -16,6 +16,7 @@ All notable changes to this project are written here. The format follows [Keep a
 - The parser moved to `arguments_parser/parser.py`. `from arguments_parser import ArgumentsParser` still works.
 - Running `python arguments_parser/__init__.py` directly no longer prints a demo. Use `python -m arguments_parser` instead.
 - `pyproject.toml` declares the build backend, uses the SPDX `MIT` license string, and lists the package explicitly.
+- The version is set in one place, `__version__` in `arguments_parser/__init__.py`. `pyproject.toml` reads it from there, and the release check compares the tag with it.
 - Requires Python 3.9 or newer. Python 3.8 reached end-of-life in October 2024, and the build tool needs 3.9.
 - Tests are split into files by area, and an exhaustive test checks every short word sequence against a model of the rules.
 - Debug output is off by default. Set `ArgumentsParser.DEBUG = True` to turn it on.

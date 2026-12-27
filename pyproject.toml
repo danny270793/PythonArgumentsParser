@@ -5,7 +5,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "arguments_parser"
-version = "0.0.1"
+# The version is not written here. It comes from arguments_parser.__version__ (see below),
+# so there is only one place to change it.
+dynamic = ["version"]
 authors = [
   { name="Danny Vaca", email="danny270793@icloud.com" },
 ]
@@ -30,3 +32,7 @@ Issues = "https://github.com/danny270793/PythonArgumentsParser/issues"
 [tool.setuptools]
 # Only the library is shipped. tests/, scripts/ and the repository files stay out of the package.
 packages = ["arguments_parser"]
+
+[tool.setuptools.dynamic]
+# Read as a literal from arguments_parser/__init__.py without importing the package.
+version = { attr = "arguments_parser.__version__" }
