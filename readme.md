@@ -1,6 +1,6 @@
 # Arguments Parser
 
-A small library that turns command line arguments into a command, its flags and its subcommands. It has no dependencies and needs Python 3.8 or later.
+A small library that turns command line arguments into a command, its flags and its subcommands. It has no dependencies and needs Python 3.9 or later.
 
 ## Install
 
