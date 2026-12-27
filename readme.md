@@ -40,6 +40,7 @@ It has no dependencies and needs Python 3.9 or later.
 - [Subcommands](#subcommands)
 - [Good to know](#good-to-know)
 - [Debugging](#debugging)
+- [Releasing](#releasing)
 - [Development](#development)
 - [License](#license)
 - [Follow me](#follow-me)
@@ -136,6 +137,15 @@ arguments.subcommand.flags['--name'] # 'origin'
 
 
 Set `ArgumentsParser.DEBUG = True` before calling `parse()` to print each step.
+
+## Releasing
+
+Releases are automatic. You don't edit the version or the changelog by hand.
+
+1. Merge your pull requests to `main`. Use Conventional Commits, for example `feat: add a flag` or `fix: keep = in flag values`. Those messages become the changelog.
+2. release-please keeps a release pull request open. It bumps `__version__` and adds the changelog section.
+3. Merge the release pull request. That creates the tag and the GitHub release.
+4. The workflow runs the tests, builds the package and waits for approval in the `pypi` environment. Approve it, and the package is uploaded to PyPI.
 
 ## Development
 
