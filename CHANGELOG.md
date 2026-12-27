@@ -13,6 +13,7 @@ All notable changes to this project are written here. The format follows [Keep a
 
 ### Changed
 
+- The readme has project badges, a table of contents, and a follow section with links to the website.
 - The parser moved to `arguments_parser/parser.py`. `from arguments_parser import ArgumentsParser` still works.
 - Running `python arguments_parser/__init__.py` directly no longer prints a demo. Use `python -m arguments_parser` instead.
 - `pyproject.toml` declares the build backend, uses the SPDX `MIT` license string, and lists the package explicitly.
