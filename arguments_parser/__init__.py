@@ -8,7 +8,7 @@ The implementation is in ``arguments_parser/parser.py``. Only the names listed i
 ``__all__`` are meant for users of the library.
 """
 
-__version__ = "0.0.1"  # x-release-please-version
+__version__ = "0.0.2"  # x-release-please-version
 __author__ = 'Danny Vaca'
 
 from arguments_parser.parser import ArgumentsParser
