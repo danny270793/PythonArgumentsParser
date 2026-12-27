@@ -75,8 +75,11 @@ class DebugTest(unittest.TestCase):
 
 
 class PackageTest(unittest.TestCase):
-    def test_version_and_author(self):
-        self.assertEqual(arguments_parser.__version__, '0.0.1')
+    def test_version_has_the_major_minor_patch_form(self):
+        # Checks the format, not the value, so a release does not break the test.
+        self.assertRegex(arguments_parser.__version__, r'^\d+\.\d+\.\d+$')
+
+    def test_author(self):
         self.assertEqual(arguments_parser.__author__, 'Danny Vaca')
 
     def test_version_is_a_plain_string_literal(self):
