@@ -79,6 +79,20 @@ class PackageTest(unittest.TestCase):
         self.assertEqual(arguments_parser.__version__, '0.0.1')
         self.assertEqual(arguments_parser.__author__, 'Danny Vaca')
 
+    def test_version_is_a_plain_string_literal(self):
+        # pyproject.toml reads the version with setuptools' attr lookup, which reads the
+        # source text. The value must stay a plain string literal for that to work.
+        import ast
+        import os
+        path = os.path.join(os.path.dirname(arguments_parser.__file__), '__init__.py')
+        with open(path) as source:
+            tree = ast.parse(source.read())
+        values = [node.value for node in tree.body
+                  if isinstance(node, ast.Assign) and any(getattr(t, 'id', None) == '__version__' for t in node.targets)]
+        self.assertEqual(len(values), 1)
+        self.assertIsInstance(values[0], ast.Constant)
+        self.assertIsInstance(values[0].value, str)
+
     def test_public_name_is_the_parser_class(self):
         self.assertEqual(arguments_parser.__all__, ['ArgumentsParser'])
         self.assertIs(arguments_parser.ArgumentsParser, ArgumentsParser)
