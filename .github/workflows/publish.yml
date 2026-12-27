@@ -34,6 +34,15 @@ jobs:
           git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
           git fetch --quiet --depth=1 origin "$GITHUB_REF"
           git checkout --quiet FETCH_HEAD
+      # A release must come from a commit that is already on main, so a tag on a branch cannot publish.
+      - name: Check that the tag points to a commit on main
+        run: |
+          git fetch --quiet origin main
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::$GITHUB_REF_NAME points to a commit that is not on main. Merge the pull request first, then tag the commit on main."
+            exit 1
+          fi
+          echo "$GITHUB_REF_NAME is on main"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
